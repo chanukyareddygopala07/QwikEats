@@ -130,7 +130,7 @@
     "react-navigation-collapsible": "^6.3.0",
     "rn-placeholder": "^3.0.1",
     "subscriptions-transport-ws": "^0.11.0",
-    "uuid": "^11.0.2",
+    "uuid": "^14.0.3",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
