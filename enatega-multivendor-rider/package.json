@@ -68,7 +68,7 @@
     "lodash": "^4.17.21",
     "moti": "^0.30.0",
     "nativewind": "4.1.23",
-    "react": "19.0.0",
+    "react": "19.3.1",
     "react-dom": "19.0.0",
     "react-i18next": "^15.4.0",
     "react-native": "0.79.5",
