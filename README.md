@@ -1,412 +1,238 @@
-<div align="right">
-<a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution" style="text-decoration:none">
-  <img src="https://img.shields.io/badge/-0d1117?logo=facebook"  width="40" height="30">
-</a>
-<a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&url=https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution" style="text-decoration:none">
-  <img src="https://img.shields.io/badge/-0d1117?logo=linkedin"  width="40" height="30">
-</a>
-<a target="_blank" href="https://twitter.com/intent/tweet?&url=https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution&via=TWITTER-HANDLE" style="text-decoration:none">
-  <img src="https://img.shields.io/badge/-0d1117?logo=twitter" width="40" height="30">
-</a>
-
-</div>
-
 <div align="center">
-  <h2>Enatega Multi Vendor Delivery Management System</h2>
-  <i>A modern and customizable platform for managing online ordering and logistics across industries.</i>
- <br/>
-<br />
+  <img src="assets/qwikeats-logo.webp" alt="QwikEats QE speed monogram" width="220" />
+
+  # QwikEats
+
+  **Your campus. Your canteen. Your quick pickup.**
+
+  A campus-focused, takeaway-only food ordering platform for Sri Venkateswara College of Engineering (SVCE), Tirupati.
+
+  [Features](#features) · [Setup](#setup) · [Architecture](#high-level-architecture) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+
+  ![Project Status](https://img.shields.io/badge/status-in%20development-orange)
+  ![Backend](https://img.shields.io/badge/backend-FastAPI-009688)
+  ![Mobile](https://img.shields.io/badge/mobile-Expo%20%7C%20React%20Native-4630EB)
+  ![License](https://img.shields.io/badge/license-MIT-blue)
 </div>
 
-<div align="center">
+---
 
-[![Static Badge](https://img.shields.io/badge/License-MIT-red)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution.svg)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/stargazers)
-[![Forks](https://img.shields.io/github/forks/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution.svg)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/network/members)
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution)
-[![GitHub contributors](https://img.shields.io/github/contributors/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/graphs/contributors)
-[![Open Pull Requests](https://img.shields.io/github/issues-pr-raw/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution.svg)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/pulls)
-[![Activity](https://img.shields.io/github/last-commit/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution.svg)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/commits/main)
-[![YouTube Channel](https://img.shields.io/badge/Watch_us-Youtube-red)](https://www.youtube.com/@ninjascode509)
-[![Company Website](https://img.shields.io/badge/Visit_us-Website-blue)](https://enatega.com)
-[![Closed Issues](https://img.shields.io/github/issues-closed/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution?color=success)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/issues?q=is%3Aissue+is%3Aclosed)
-[![Closed Pull Requests](https://img.shields.io/badge/Closed%20Pull%20Requests-View%20on%20GitHub-blue.svg)](https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/pulls?q=is%3Apr+is%3Aclosed)
+## What is included
 
-</div>
+QwikEats is being developed as a single-college, single-canteen ordering system. Students place and pay for takeaway orders, canteen staff process them, and authorized administrators manage the canteen.
 
-<div align="center">
+The repository currently contains the backend and development foundation, shared TypeScript contracts, project documentation, CI configuration, and upstream application code being evaluated and adapted. The complete student, staff, and admin workflows are **not yet production-ready**.
 
-[![Static Badge](https://img.shields.io/badge/facebook-blue?logo=facebook&logoColor=Blue&color=%23fbfbfb)](https://www.facebook.com/enatega)
-[![Static Badge](https://img.shields.io/badge/Instagram-blue?logo=instagram&logoColor=D815BE&color=%23fcfcfc)](https://www.instagram.com/enatega.nb/)
-[![Static Badge](https://img.shields.io/badge/Twitter-blue?logo=Twitter&logoColor=blue&color=%23fcfcfc)](https://twitter.com/EnategaA)
-[![Static Badge](https://img.shields.io/badge/LinkedIn-blue?logo=LinkedIn&logoColor=darkblue&color=%23fcfcfc)](https://www.linkedin.com/company/14583783/)
+Current foundation includes:
+- Python FastAPI backend foundation and health/readiness endpoints.
+- Asynchronous SQLAlchemy database infrastructure and Alembic migration setup.
+- Shared TypeScript package foundation.
+- Environment-variable template (`.env.example`).
+- Automated CI and backend tests.
+- Architecture, repository audit, API/database, and implementation-roadmap documentation.
+- Selected upstream Enatega application code, subject to QwikEats-specific adaptation and original license notices.
 
-</div>
+## Features
 
-<div align="center">
+### Product scope
+- One college: Sri Venkateswara College of Engineering (SVCE), Tirupati.
+- One canteen; takeaway and counter collection only.
+- Student, authorized canteen staff, and administrator roles.
+- Online Razorpay payments (planned; not yet integrated).
+- Order pickup number and order-status updates (planned).
 
-  <a href="https://www.youtube.com/watch?v=00voqzkFpHU">
-    <img src="./assets/Multi Service Solution.webp" alt="Demo video" style="border-radius: 6px; width: auto;">
-  </a>
+### Planned student experience
+- Student sign-in and college access verification.
+- Browse categories and available food items.
+- View item details and customization options.
+- Add items to a cart, review the order, and pay online.
+- Track order preparation and pickup status.
+- View order history and receive notifications.
 
-</div>
+### Planned canteen workflow
+`NEW → ACCEPTED → PREPARING → READY → COLLECTED`
 
-<br>
+Exceptional states include rejection, cancellation, and applicable refund states. Staff will be able to manage incoming orders, preparation progress, pickup confirmation, and item availability.
 
-The Enatega Multi Vendor Delivery Management System is designed for businesses looking to deploy a complete, ready-to-use platform for running their online ordering and delivery operations. Whether it is food or grocery delivery, parcel logistics, home services, flowers, pharmacy orders, or other delivery-based businesses, Enatega can be adapted to your needs.
-Built with ease of use and intuitiveness in mind, the Enatega system supports multiple vendors and multiple service regions. With separate applications for customers, vendors and delivery agents, along with a powerful admin dashboard, Enatega enables you to launch and operate your own end-to-end ordering and delivery ecosystem without building everything from scratch.
+### Planned administration
+- Menu, category, price, and availability management.
+- Student and staff account administration.
+- Role and permission management.
+- Order, payment, and refund visibility.
+- Sales reporting, canteen settings, and audit history.
 
-The solution is fully open source, but the backend and API are proprietary and can be licensed as part of a paid package.
+> **Development status:** These are intended product capabilities, not a claim that every feature is already implemented.
 
+## Setup
 
-<!-- Add a horizontal rule for separation -->
-<hr/>
+QwikEats is under active development. Start with the backend foundation; mobile and web applications require further integration before they can be run as complete QwikEats clients.
 
-## :fast_forward: Quick Links
+## Prerequisites
 
-- [:book: What is included](#heading-1)
-- [:rocket: Features](#heading-2)
-- [:wrench: Setup](#heading-3)
-- [:gear: Prerequisites](#heading-4)
-- [:computer: Technologies](#heading-5)
-- [:camera: Screenshots](#heading-6)
-- [:triangular_ruler: High Level Architecture](#heading-7)
-- [:page_with_curl: Documentation](#heading-8)
-- [:movie_camera: Demo Videos](#heading-14)
-- [:video_game: Demos](#heading-9)
-- [:busts_in_silhouette: Contributors](#heading-10)
-- [:warning: Disclaimer](#heading-12)
-- [:email: Contact Us](#heading-13)
-- [:computer: Project Setup Guide](#heading-15)
+For backend development: Git, Python 3.13 (or the version pinned by backend configuration), a virtual environment, and PostgreSQL access when testing database-dependent functionality.
 
-<!-- Add a horizontal rule for separation -->
-<hr/>
+For future mobile development: a Node.js version supported by the selected Expo SDK, the package manager specified by the app lockfile, Android Studio/Android SDK for Android, and macOS/Xcode for local iOS builds. Expo/EAS account and signing credentials may be required.
 
-## :question: What is included: <a id="heading-1"></a>
+For future dashboard development: the Node.js version and package manager specified by the dashboard project, plus access to the configured QwikEats API environment.
 
-Enatega provides a complete set of software components, including:
+### Backend setup
 
-- Enatega Multi Vendor Customer App
-- Enatega Multi Vendor Rider/Driver App
-- Enatega Multi Vendor Vendor/Store App
-- Customer Ordering Website
-- Admin Web Dashboard
-- API Server
-- Analytics Dashboard using Expo Amplitude
-- Error monitoring and reporting with Sentry
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/chanukyareddygopala07/QwikEats.git
+   cd QwikEats
+   ```
+2. Create and activate a Python virtual environment:
+   ```bash
+   cd backend
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+   Windows PowerShell:
+   ```powershell
+   .venv\\Scripts\\Activate.ps1
+   ```
+3. Install dependencies using the package manager and command documented in [`backend/README.md`](backend/README.md) and `backend/pyproject.toml`. Do not bypass the repository's dependency configuration.
+4. Configure local environment variables using `.env.example` and the backend documentation. Never commit real credentials, tokens, database passwords, or payment secrets.
+5. Start the backend using the run command documented in `backend/README.md`.
+6. Verify the health endpoints:
+   ```bash
+   curl -i http://127.0.0.1:8001/health
+   curl -i http://127.0.0.1:8001/api/v1/health
+   ```
+   The readiness endpoint may report that the service is not ready when required database configuration or connectivity is unavailable.
 
-## :fire: Features: <a id="heading-2"></a>
+## Technologies (tech stack)
 
-- Authentication using Google, Apple, and Facebook
-- Dynamic home sections for highlighting top vendors and services
-- Push notifications and email alerts for account creation, order updates, and delivery progress
-- Real-time tracking of delivery agents and in-app chat
-- Email and phone number verification
-- Location-based vendor discovery on Maps and Home Screen
-- Multi-language support and customizable themes
-- Ratings and reviews for orders and service experiences
-- Vendor/service details including ratings, schedules, delivery timelines, offerings, location, minimum order or service amount, and more
-- Payment integrations including PayPal and Stripe
-- Order and booking history with the ability to favorite vendors
-- Address management with Google Places suggestions and Maps integration
-- Analytics and error reporting with Amplitude and Sentry
-- Support for item/service variations, notes, pickup and delivery modes, and customizable timing options
+| Layer | Technology | Responsibility / status |
+|---|---|---|
+| Backend API | Python, FastAPI | Application API foundation |
+| Validation | Pydantic v2 | Request/response validation |
+| Database | PostgreSQL / Supabase PostgreSQL | Application data store |
+| ORM | SQLAlchemy 2.x async | Database access |
+| Migrations | Alembic | Versioned schema changes |
+| Authentication | Supabase Auth | Planned identity/session provider |
+| Payments | Razorpay | Planned checkout, verification, refunds |
+| Student mobile | React Native, Expo, TypeScript | Android/iOS client; adaptation pending |
+| Canteen staff mobile | React Native, Expo, TypeScript | Staff order workflow; adaptation pending |
+| Admin dashboard | Next.js, TypeScript | Web administration; adaptation pending |
+| Shared contracts | TypeScript shared package | Shared types and API contracts |
+| Notifications | Expo Notifications, APNs, FCM | Planned mobile notifications |
+| Realtime | Supabase Realtime | Planned read-only order-status updates |
+| Testing | Pytest, HTTPX | Backend test foundation |
+| CI | GitHub Actions | Automated repository checks |
 
+The inherited customer app baseline is Expo SDK 53 / React Native 0.79.5; the inherited Store App baseline is Expo SDK 54 / React Native 0.81.5. Validate dependency compatibility before adding shared native dependencies such as Razorpay.
 
-## :repeat_one: Setup: <a id="heading-3"></a>
+## High Level Architecture
 
-As we've mentioned above, the solution includes five separate modules. To setup these modules, follow the steps below:
+```text
+ Student Android / iOS apps       Canteen staff app / Admin web
+              \                         /
+               \      HTTPS + JSON     /
+                v                     v
+                   Python FastAPI
+          - JWT validation and role checks
+          - Menu, cart, server-side pricing
+          - Orders and pickup numbers
+          - Razorpay verification and refunds
+          - Staff/admin operations
+          - Notification dispatch
+                 |       |       |
+                 v       v       v
+             PostgreSQL Razorpay Expo Push
+             (Supabase)   APIs   (APNs/FCM)
+                 |
+          Supabase Storage
+          Supabase Realtime
+          (authorized read-only status updates)
+```
 
-To run the module, you need to have nodejs installed on your machine. Once nodejs is installed, go to the directory and enter the following commands
+FastAPI is intended to own trusted business operations and database writes. Clients must not be trusted to calculate final prices, confirm payments, assign privileged roles, or perform protected order-state transitions. Supabase Auth issues user sessions; the API validates access tokens and enforces application authorization. Supabase Realtime is intended for authorized status observation, not direct client-side mutation of business records.
 
-The required credentials and keys have been set already. You can setup your own keys and credentials
+## Documentation
 
-The version of nodejs should be between 18 to 20 (with 16 as minor version and 0 as patch)
+Project documentation is maintained in [`docs/`](docs/). Important documents include:
+- `docs/M0.1_REPOSITORY_AUDIT.md` — inherited repository and upstream-code audit.
+- `docs/M0.2_ARCHITECTURE_DECISIONS.md` — selected architecture and reuse decisions.
+- `docs/M0.2_COMPONENT_REUSE_MATRIX.md` — component reuse/adaptation decisions.
+- `docs/M0.2_API_AND_DATABASE_DESIGN.md` — API and database design.
+- `docs/M0.2_IMPLEMENTATION_ROADMAP.md` — milestone plan.
+- `docs/M0.3_FOUNDATION_REPORT.md` — backend and repository foundation report.
 
-[![Guide Badge](https://img.shields.io/badge/Do_with_guided_tutorial-blue?style=for-the-badge&logo=book-reader)](https://enatega.com/multi-vendor-doc/)
+Check that each document exists on the target branch before relying on its link.
 
-## :information_source: Prerequisites: <a id="heading-4"></a>
+## Disclaimer
 
-App Ids for Mobile App in app.json
+QwikEats is an independent student-led software project developed for the SVCE campus use case. It is not an official product of Sri Venkateswara College of Engineering unless the institution separately confirms or authorizes that status.
 
-- Facebook Scheme
-- Facebook App Id
-- Facebook Display Name
-- iOS Client Id Google
-- Android Id Google
-- Amplitude Api Key
-- server url
+QwikEats is not affiliated with, endorsed by, or sponsored by Enatega. Certain parts of the repository are derived from or adapted from third-party open-source projects. Their original copyright notices, license files, and attribution requirements must be retained. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Set credentials in API in file helpers/config.js and helpers/credentials.js
+Payment processing is intended to be handled by Razorpay. QwikEats does not store raw card credentials or UPI PINs. Payment availability, refunds, and disputes are subject to the provider's terms and the final production implementation.
 
-- Email User Name
-- Password For Email
-- Mongo User
-- Mongo Password
-- Mongo DB Name
-- Reset Password Link
-- Admin User name
-- Admin Password
-- User Id
-- Name
+This project is under development and is provided without a guarantee of production availability, uninterrupted service, or fitness for a particular purpose.
 
-Set credentials in Admin Dashboard in file src/index.js
+## Contact Us
 
-- Firebase Api Key
-- Auth Domain
-- Database Url
-- Project Id
-- Storage Buck
-- Messaging Sender Id
-- App Id
+- GitHub repository: [chanukyareddygopala07/QwikEats](https://github.com/chanukyareddygopala07/QwikEats)
+- Bug reports and feature discussions: [GitHub Issues](https://github.com/chanukyareddygopala07/QwikEats/issues).
+- Security concerns: follow [`SECURITY.md`](SECURITY.md); do not publish vulnerability details in a public issue.
 
-NOTE: Email provider has been only been tested for gmail accounts
+## Project Setup Guide
 
-## :hammer_and_wrench: Technologies: <a id="heading-5"></a>
-
-|                                               Expo                                                |                                                   React-Navigation                                                   |                                                Apollo GraphQL                                                |                                               ReactJS                                                |                                                NodeJS                                                 |                                                 MongoDB                                                 |                                                   Firebase                                                   |
-| :-----------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: |
-| <a href="https://expo.dev/"><img src="./assets/expoicon.png" alt="Enatega Logos" width="100"></a> | <a href="https://reactnavigation.org/"><img src="./assets/react-navigation.png" alt="Enatega Logos" width="100"></a> | <a href="https://www.apollographql.com/"><img src="./assets/apollo.png" alt="Enatega Logos" width="100"></a> | <a href="https://reactjs.org/"><img src="./assets/react-js.png" alt="Enatega Logos" width="100"></a> | <a href="https://nodejs.org/en/"><img src="./assets/node-js.png" alt="Enatega Logos" width="100"></a> | <a href="https://www.mongodb.com/"><img src="./assets/mongoDB.png" alt="Enatega Logos" width="100"></a> | <a href="https://firebase.google.com/"><img src="./assets/firebase.png" alt="Enatega Logos" width="100"></a> |
-
-|                                                 React Native                                                 |                                                       React Router                                                       |                                                GraphQL                                                |                                                ExpressJS                                                 |                                                   React Strap                                                    |                                                Amplitude                                                |
-| :----------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
-| <a href="https://reactnative.dev/"><img src="./assets/react-native.png" alt="Enatega Logos" width="100"></a> | <a href="https://reactrouter.com/"><img src="./assets/react-router-svgrepo-com.png" alt="Enatega Logos" width="100"></a> | <a href="https://graphql.org/"><img src="./assets/graphQl-1.png" alt="Enatega Logos" width="100"></a> | <a href="https://expressjs.com/"><img src="./assets/express-js.png" alt="Enatega Logos" width="100"></a> | <a href="https://reactstrap.github.io/"><img src="./assets/React-strap.png" alt="Enatega Logos" width="100"></a> | <a href="https://amplitude.com/"><img src="./assets/amplitude.png" alt="Enatega Logos" width="100"></a> |
-
-## :framed_picture: Screenshots: <a id="heading-6"></a>
-
-|          Rider App           |
-| :--------------------------: |
-| ![](./assets/RiderApp.webp) |
-
-|               Store APP               |
-| :----------------------------------------: |
-| ![](./assets/StoreApps.webp) |
-
-|          Customer App           |
-| :-----------------------------: |
-| ![](./assets/CustomerApp.webp) |
-
-|           Customer Web            |
-| :-------------------------------: |
-| ![](./assets/customerWeb.webp) |
-
-|             Dashboard              |
-| :--------------------------------: |
-| ![](./assets/AdminDashboard.webp) |
-
-## :wrench: High Level Architecture: <a id="heading-7"></a>
-
-![](./assets/high-level.webp)
-
-## :book: Documentation <a id="heading-8"></a>
-
-Find the link for the complete documentation of the Enatega Multi Vendor Solution [here](https://enatega.com/multivendor-documentation/).
-
-## :tv: Demo Videos: <a id="heading-14"></a>
-
-|                                               Admin Dashboard Demo                                               |                                                 Mobile App Demo                                                  |
-| :--------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
-| <a href="https://www.youtube.com/watch?v=18d_POMa8B4"><img src="./assets/1111.webp" width="200" alt="Video"></a> | <a href="https://www.youtube.com/watch?v=ZOBW4kdCsD4"><img src="./assets/1111.webp" width="200" alt="Video"></a> |
-
-## :iphone: Demos: <a id="heading-9"></a>
-
-|                                                                                                                                               Customer App                                                                                                                                                |                                                                                                                                                   Rider App                                                                                                                                                    |                                                                                                                                                       Store App                                                                                                                                                        |                                                   Customer Web                                                   |                                                    Admin Dashboard                                                     |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------: |
-|                                                                                          <a href="#heading-9" style="pointer-events: none;"><img src="./assets/customer-app-logo.png" alt="Enatega Logos" width="180"></a>                                                                                           |                                                                                          <a href="#heading-9" style="pointer-events: none;"><img src="./assets/Rider-app-logo.png" alt="Enatega Logos" width="180"></a>                                                                                          |                                                                                            <a href="#heading-9" style="pointer-events: none;"><img src="./assets/Store-app-logo.png" alt="Enatega Logos" width="180"></a>                                                                                            | <a href="http://multivendor.enatega.com/"><img src="./assets/customer-app-logo.png" alt="Enatega Logos" width="180"></a> | <a href="http://multivendor-admin.enatega.com/"><img src="./assets/customer-app-logo.png" alt="Enatega Logos" width="180"></a> |
-| <a href="https://play.google.com/store/apps/details?id=com.enatega.multivendor"><img src="./assets/android_518705.png" alt="Android Logo" width="25"></a> <a href="https://apps.apple.com/pk/app/enatega-multivendor/id1526488093"><img src="./assets/social_10096939.png" alt="iOS Logo" width="25"></a> | <a href="https://play.google.com/store/apps/details?id=com.enatega.multirider"><img src="./assets/android_518705.png" alt="Android Logo" width="25"></a> <a href="https://apps.apple.com/pk/app/enatega-mulitvendor-rider/id1526674511"><img src="./assets/social_10096939.png" alt="iOS Logo" width="25"></a> | <a href="https://play.google.com/store/apps/details?id=multivendor.enatega.restaurant"><img src="./assets/android_518705.png" alt="Android Logo" width="25"></a> <a href="https://apps.apple.com/pk/app/enatega-multivendor-restaurant/id1526672537"><img src="./assets/social_10096939.png" alt="iOS Logo" width="25"></a> |
-
-## :people_holding_hands: Contributors: <a id="heading-10"></a>
-
-<div align="center">
-<br>
-<a href="https://github.com/Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Ninjas-Code-official/Enatega-Multivendor-Food-Delivery-Solution" style="max-width: 50%; height: auto;" />
-</a>
-</div>
-
-## :warning: Disclaimer: <a id="heading-12"></a>
-
-The frontend source code for our solution is completely open source. However, the API and backend is proprietary and can be accessed via a paid license. For further information, contact us on the channels provided below.
-
-## :mailbox_with_mail: Contact Us: <a id="heading-13"></a>
-
-[Check out the Product Page and Pricing and more for Enatega Multivendor Food Delivery Solution](https://enatega.com/?utm_source=github&utm_medium=referral&utm_campaign=github_guide&utm_id=12345678)
-
-## :computer: Project Setup Guide <a id="heading-15"></a>
-
-This section provides detailed instructions for setting up and running each component of the Enatega Multi-vendor Food Delivery Solution.
-
-### Quick Run Matrix
-
-| Module | Development | Production |
-| :--- | :--- | :--- |
-| API | `cd ../enatega-multivendor-api && npm install && npm run start:dev` | `cd ../enatega-multivendor-api && npm install && npm start` |
-| Admin | `cd enatega-multivendor-admin && nvm use && npm install && cp .env.example .env.local && npm run dev` | `cd enatega-multivendor-admin && nvm use && npm install && cp .env.example .env.local && npm run build && npm run start` |
-| Web | `cd enatega-multivendor-web && nvm use && npm install && cp .env.example .env.local && npm run dev` | `cd enatega-multivendor-web && nvm use && npm install && cp .env.example .env.local && npm run build && npm run start` |
-| Customer App | `cd enatega-multivendor-app && nvm use && npm install && npm run ios` or `npm run android` | `cd enatega-multivendor-app && nvm use && npm install && npm run build:production` |
-| Store App | `cd enatega-multivendor-store && nvm use && npm install && npm run ios` or `npm run android` | `cd enatega-multivendor-store && nvm use && npm install && eas build --profile production -p all` |
-| Rider App | `cd enatega-multivendor-rider && nvm use && npm install && npm run ios` or `npm run android` | `cd enatega-multivendor-rider && nvm use && npm install && eas build --profile production -p all` |
+The repository is being migrated incrementally from upstream application projects into the QwikEats architecture. Use each project's own README and lockfile as the source of truth for install commands. Do not assume every proposed directory or application is already present.
 
 ### Recommended local full-stack order
+1. **Backend** — configure the environment, start FastAPI, and verify health/readiness.
+2. **Database** — configure development PostgreSQL/Supabase and apply only migrations documented for the current milestone.
+3. **Shared package** — build or link shared contracts when required by frontend projects.
+4. **Canteen/admin dashboard** — connect the web client to the local API after QwikEats integration is available.
+5. **Student app** — connect the mobile client to the same API and test on a simulator/device.
+6. **Canteen staff app** — connect the staff client and validate the order lifecycle.
+7. **End-to-end validation** — test authentication, order creation, payment verification, staff transitions, pickup, and notifications with test credentials.
 
-1. Start the API from `../enatega-multivendor-api`
-2. Start `enatega-multivendor-admin` or `enatega-multivendor-web`
-3. Start the mobile app you need from `enatega-multivendor-app`, `enatega-multivendor-store`, or `enatega-multivendor-rider`
+Keep API base URLs and service credentials in local environment configuration. Never commit `.env` files containing real secrets.
 
-### Enatega Admin Dashboard (Next.js)
+### Admin Dashboard
 
-The admin dashboard allows you to manage restaurants, orders, riders, and more.
+The planned admin dashboard is based on the Enatega Single-Vendor Admin project and will be adapted for one SVCE canteen. Expected areas include menu/category management, item availability, orders, payments/refunds, user and staff access, reports, and canteen settings. It is not yet a completed QwikEats application. Locate its current source directory and follow its README/lockfile before installing or starting it. Its API integration must target QwikEats FastAPI, not the original Enatega hosted API.
 
-```bash
-# Navigate to the admin dashboard directory
-cd enatega-multivendor-admin
+### Customer Web
 
-# Install dependencies
-npm install
+A separate customer-facing web ordering client is **not part of the initial release scope**. The initial student ordering experience is planned for Android and iOS. Do not deploy an upstream customer web project as if it were a supported QwikEats product.
 
-# Start the development server
-npm run dev
-```
+### Customer App
 
-After running these commands, open your browser and navigate to [http://localhost:3000](http://localhost:3000) to access the admin dashboard. You can also CTRL+click on the localhost link that appears in your terminal.
+The student application is planned to use the Enatega Customer App as a starting point, adapted for QwikEats authentication, menu, cart, Razorpay checkout, order tracking, history, and pickup-only ordering. Its inherited baseline is Expo SDK 53 / React Native 0.79.5. It is not yet a finished QwikEats client. Use its package manifest and lockfile for dependency installation. Do not assume Expo Go will support the final payment integration; the native Razorpay module requires a compatible development/native build workflow.
 
-### Enatega Customer Web (React.js)
+### Restaurant App
 
-The customer web application allows users to browse restaurants and place orders through a web browser.
-
-```bash
-# Navigate to the customer web directory
-cd enatega-multivendor-web
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm start
-```
-
-After running these commands, the application will be available at [http://localhost:3000](http://localhost:3000) in your web browser.
-
-### Enatega Customer App (React Native)
-
-The customer mobile application allows users to browse restaurants and place orders on their mobile devices.
-
-```bash
-# Navigate to the customer app directory
-cd enatega-multivendor-app
-
-# Install dependencies
-npm install
-
-# Start the Expo development server
-npx expo start -c
-# OR
-npm start -c
-```
-
-#### Testing on a Physical Device with Expo Go
-
-1. Press `s` in the terminal to switch to Expo Go mode
-2. Scan the QR code displayed in the terminal:
-   - Android: Open the Expo Go app and scan the QR code
-   - iOS: Use the device's camera app to scan the QR code
-
-### Enatega Rider App (React Native)
-
-The rider app allows delivery personnel to manage and complete deliveries.
-
-```bash
-# Navigate to the rider app directory
-cd enatega-multivendor-rider
-
-# Install dependencies
-npm install
-
-# Start the Expo development server
-npx expo start -c
-# OR
-npm start -c
-```
-
-#### Testing on a Physical Device with Expo Go
-
-1. Press `s` in the terminal to switch to Expo Go mode
-2. Scan the QR code displayed in the terminal:
-   - Android: Open the Expo Go app and scan the QR code
-   - iOS: Use the device's camera app to scan the QR code
-
-### Enatega Restaurant App (React Native)
-
-The restaurant app allows restaurant owners to manage orders and their menu.
-
-```bash
-# Navigate to the restaurant app directory
-cd enatega-multivendor-restaurant
-
-# Install dependencies
-npm install
-
-# Start the Expo development server
-npx expo start -c
-# OR
-npm start -c
-```
-
-#### Testing on a Physical Device with Expo Go
-
-1. Press `s` in the terminal to switch to Expo Go mode
-2. Scan the QR code displayed in the terminal:
-   - Android: Open the Expo Go app and scan the QR code
-   - iOS: Use the device's camera app to scan the QR code
+QwikEats has a **canteen staff app**, not a restaurant marketplace app. The Enatega Store App is the starting point for staff order processing. It must be adapted to `NEW → ACCEPTED → PREPARING → READY → COLLECTED`. The inherited baseline is Expo SDK 54 / React Native 0.81.5. Missing QwikEats-specific work includes the complete READY/COLLECTED flow and menu/category/item availability management. Remove irrelevant delivery, rider, wallet, payout, earnings, and bank-management features as part of the planned adaptation.
 
 ### Building Development Versions
 
-For all mobile apps (Customer, Rider, and Restaurant), you can create development builds using EAS Build.
-
-#### Configure EAS Build
-
-```bash
-# From the app directory (customer, rider, or restaurant)
-eas build:configure
-```
-
-Select your desired platform:
-- android
-- ios
-- all
+The following commands describe the intended direction. They become executable only after the corresponding app is configured for QwikEats and native dependencies have been validated.
 
 #### Build for Android
-
 ```bash
-eas build --platform android --profile development
+npx expo run:android
 ```
-
-This will create an APK file that you can install directly on your Android device.
+For EAS after configuration and credentials are ready:
+```bash
+eas build --profile development --platform android
+```
 
 #### Build for iOS
-
 ```bash
-eas build --platform ios --profile development
+npx expo run:ios
 ```
-
-For iOS simulator builds, modify the `eas.json` file to include:
-
-```json
-"development": {
-  "developmentClient": true,
-  "distribution": "internal",
-  "channel": "development",
-  "ios": {
-    "simulator": true
-  },
-  "android": {
-    "buildType": "apk"
-  }
-}
-```
-
-Then run:
-
+For EAS after configuration and credentials are ready:
 ```bash
-eas build --platform ios --profile development
+eas build --profile development --platform ios
 ```
+
+Razorpay native integration, Expo SDK compatibility, Android Gradle configuration, iOS CocoaPods configuration, and UPI app-return behavior must be validated before these are treated as supported QwikEats build commands.
+
+## License
+
+QwikEats-owned code is intended to be licensed under the MIT License. See [`LICENSE`](LICENSE). Third-party and inherited source code remains subject to its original license and copyright terms; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and retain upstream license files in their respective source directories.
