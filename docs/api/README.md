@@ -1,0 +1,68 @@
+# QwikEats API contract (v0)
+
+**Owner:** Member 1 (Backend Lead & Integration Engineer) · **Published:** 2026-12-23 with
+M0.5 Phase 1a on branch `qwikeats/m0.5-phase1a-api-foundation` · **Authoritative decisions:**
+`docs/M0.5_BACKEND_IMPLEMENTATION_PLAN.md` §15 (D-1–D-4 frozen)
+
+This directory is the frontend-facing contract for Members 3–5 (student app, staff app,
+admin dashboard) and QA. It is published **before** most endpoints exist so client work can
+start against mocks; switch to the live backend (`http://127.0.0.1:8000`) as phases land.
+
+## Contents
+
+| File | Purpose |
+|---|---|
+| `openapi.json` | Generated OpenAPI 3.1 snapshot (currently: health endpoints + conventions; grows with each phase) |
+| `examples/*.json` | Request/response payloads from M0.5 plan §5 — mock against these today |
+
+### Regenerating the snapshot
+
+```bash
+cd backend && uv run python scripts/export_openapi.py
+```
+
+Commit the regenerated file in the same PR as the route/schema change it reflects.
+
+## Frozen decisions (2026-12-23)
+
+| # | Decision | Effect on the contract |
+|---|---|---|
+| D-1 | Brief menu paths | `GET /api/v1/categories`, `GET /api/v1/menu`, `GET /api/v1/menu/{item_id}`, `GET /api/v1/menu/{item_id}/customizations`, `GET /api/v1/menu/canteens`; writes under `POST /api/v1/menu`, `POST/PATCH/DELETE /api/v1/menu/categories[/{id}]`, `PATCH/DELETE /api/v1/menu/{item_id}` |
+| D-2 | Initial order status `PLACED` | Order status enum starts `PLACED → ACCEPTED → PREPARING → READY → COLLECTED` (+ `CANCELLED`, `REFUND_PENDING`, `REFUNDED`). **Order status and payment status are separate enums** — `payment_status` is `UNPAID \| PAID \| FAILED \| REFUNDED` |
+| D-3 | Direct Supabase Auth | Clients call Supabase Auth directly (OTP send/verify, login, refresh, sign-out). The backend exposes only `GET /api/v1/auth/me` and verifies JWTs; roles come exclusively from the verified `app_metadata.role` claim |
+| D-4 | Stateless cart | `POST /api/v1/cart/validate` — the server validates availability/customizations and computes all prices. No cart tables; the client keeps cart state locally |
+
+Decisions D-5–D-12 are **not approved** (see plan §15); do not build against them.
+
+## Conventions
+
+- **Success:** `{"success": true, "data": ...}`; lists add a sibling `pagination`
+  block `{total, page, per_page, last_page}` (`page` 1-based, `per_page` 1–100).
+- **Failure:** `{"success": false, "error": {"code", "message}}` — `code` is stable and
+  machine-readable (e.g. `VALIDATION_ERROR`, `INVALID_ORDER_TRANSITION`,
+  `ITEM_UNAVAILABLE`, `COLLEGE_MEMBERSHIP_REQUIRED`; full registry in plan §9).
+  `HTTP_<status>` codes cover generic framework errors.
+- **Correlation:** every response carries `X-Correlation-ID` (a valid inbound value is
+  echoed; anything else is replaced with a UUID). Send one when tracing across services.
+- **Money:** integer **paise** everywhere (`price_paise`, `total_paise`, …); floats are
+  rejected (422 `VALIDATION_ERROR`).
+- **Auth:** `Authorization: Bearer <supabase_jwt>` (`HTTPBearer` scheme in the spec).
+- **Idempotency:** `Idempotency-Key: <uuid>` on `POST /api/v1/orders` and payment/refund
+  creation — replay returns the stored response; same key + different body → 409
+  `IDEMPOTENCY_CONFLICT`.
+- **Not owned here:** `/health*` endpoints intentionally return bare ops payloads
+  (no envelope).
+
+## Example index
+
+| Example | Endpoint (planned) | Status |
+|---|---|---|
+| `envelope-success.json` / `envelope-error.json` / `error-business.json` | any | conventions live now |
+| `menu-list-response.json` | `GET /api/v1/menu` | Phase 2 |
+| `menu-detail-response.json` | `GET /api/v1/menu/{item_id}` | Phase 2 |
+| `cart-validate-request.json` / `cart-validate-response.json` | `POST /api/v1/cart/validate` | Phase 3 |
+| `order-create-request.json` / `order-create-response.json` | `POST /api/v1/orders` | Phase 4 |
+| `order-status-response.json` | `GET /api/v1/orders/{order_id}/status` | Phase 4 |
+| `payment-order-response.json` | `POST /api/v1/payments/razorpay/order` | Phase 5 |
+
+Full endpoint inventory with roles and DB dependencies: M0.5 plan §4.

@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "item_id": "8f2c9a1e-4b7d-4c2a-9e3f-1d5b6a7c8e90",
+        "quantity": 2,
+        "unit_price_paise": 4500,
+        "customization_total_paise": 500,
+        "line_total_paise": 10000
+      }
+    ],
+    "totals": {
+      "subtotal_paise": 10000,
+      "tax_paise": 0,
+      "total_paise": 10000
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QwikEats API",
+    "description": "QwikEats backend — FastAPI + Supabase. Success responses: `{\"success\": true, \"data\": ...}` (lists add a sibling `pagination` block); failures: `{\"success\": false, \"error\": {\"code\", \"message}}`. Authentication: Supabase JWT via `Authorization: Bearer` (see the HTTPBearer security scheme); roles come only from app_metadata.role.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Get Health",
+        "description": "Health of the service (does not check the database).",
+        "operationId": "get_health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Get Ready",
+        "description": "Check database connectivity with a real query when configured.",
+        "operationId": "get_ready_api_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Root",
+        "description": "Unversioned health endpoint (M0.3 requirement).",
+        "operationId": "health_root_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version"
+        ],
+        "title": "HealthResponse",
+        "description": "Response body for the health endpoints."
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Supabase JWT (RS256/ES256). Roles come exclusively from the verified app_metadata.role claim."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and readiness probes (bare payloads by design)."
+    },
+    {
+      "name": "auth",
+      "description": "Current-user endpoint. Clients sign in directly with Supabase Auth (D-3); this API only verifies Supabase JWTs and authorizes via app_metadata.role."
+    },
+    {
+      "name": "menu",
+      "description": "Categories, menu items and customizations (reads public; writes staff/admin)."
+    },
+    {
+      "name": "cart",
+      "description": "Stateless cart validation with server-side pricing (D-4)."
+    },
+    {
+      "name": "orders",
+      "description": "Order creation, lookup, status polling and state transitions."
+    },
+    {
+      "name": "payments",
+      "description": "Razorpay order creation, webhook, status and refunds (server-side verification)."
+    },
+    {
+      "name": "staff",
+      "description": "Canteen staff operations: feed, availability, schedule."
+    },
+    {
+      "name": "admin",
+      "description": "Administrator operations: orders, sales, users, configuration, audit logs."
+    },
+    {
+      "name": "notifications",
+      "description": "Device push-token registration."
+    }
+  ]
+}

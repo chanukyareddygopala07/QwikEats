@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "INVALID_ORDER_TRANSITION",
+    "message": "Cannot move order from READY to ACCEPTED"
+  }
+}
