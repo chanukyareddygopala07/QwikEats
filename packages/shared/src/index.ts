@@ -32,11 +32,13 @@ export type ApiError = {
 export type ApiResponse<T> = ApiSuccess<T> | ApiError;
 
 // ---------------------------------------------------------------------------
-// Domain status types (mirror the Python enums in the backend)
+// Domain status types (mirror the Python enums in the backend).
+// Initial order status is "PLACED" (M0.5 decision D-2, approved 2026-12-23);
+// order status and payment status are separate enums.
 // ---------------------------------------------------------------------------
 
 export type OrderStatus =
-  | "PENDING"
+  | "PLACED"
   | "ACCEPTED"
   | "PREPARING"
   | "READY"
@@ -50,7 +52,7 @@ export type PaymentStatus = "UNPAID" | "PAID" | "FAILED" | "REFUNDED";
 export type UserRole = "student" | "staff" | "admin";
 
 export const ORDER_STATUSES: readonly OrderStatus[] = [
-  "PENDING",
+  "PLACED",
   "ACCEPTED",
   "PREPARING",
   "READY",
