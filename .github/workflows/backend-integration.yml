@@ -8,6 +8,9 @@ name: Backend Integration (live Supabase)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   live-supabase:
     name: Live Supabase integration tests
