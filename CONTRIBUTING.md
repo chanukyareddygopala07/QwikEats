@@ -1,93 +1,46 @@
-# Contributing to Enatega Multi Vendor Food Delivery System
+# Contributing to QwikEats
 
-First off, thank you for considering contributing to our project! Your help is greatly appreciated.
+Thank you for your interest in contributing. QwikEats is an evolving campus takeaway-ordering project. Contributions should preserve its single-college, single-canteen, pickup-only product scope.
 
-## How Can I Contribute?
+## Before You Start
 
-### Reporting Bugs
+1. Read the root [README](README.md) and relevant files in `docs/`.
+2. Check existing Issues and Pull Requests to avoid duplicate work.
+3. For substantial changes, open an Issue first to agree on the approach and acceptance criteria.
+4. Do not introduce delivery, rider, multi-restaurant, wallet, payout, or cash-on-delivery functionality into the initial scope without an approved architecture change.
 
-If you find a bug in the project, please submit an issue. When reporting a bug, please include:
+## Development Principles
 
--   A clear and descriptive title.
--   A detailed description of the problem, including steps to reproduce.
--   Any relevant logs, screenshots, or other information that could help diagnose the problem.
+- Keep business rules in the FastAPI backend, not trusted to clients.
+- Validate prices and payment state on the server.
+- Enforce authentication and role-based authorization on protected operations.
+- Preserve the order lifecycle and pickup-only workflow.
+- Never expose secrets or real student/payment data.
+- Keep API contracts and shared types consistent.
+- Preserve all upstream copyright notices and license files in inherited code.
+- Prefer small, reviewable pull requests.
 
-### Suggesting Enhancements
+## Branches and Commits
 
-We welcome suggestions for improvements and new features. When suggesting an enhancement, please include:
+Create a focused branch from the current integration branch. Examples: `feat/student-auth`, `fix/order-state-validation`, `docs/readme-update`, `test/payment-webhook`. Use clear commit messages. Do not commit secrets, local databases, build artifacts, or dependency directories.
 
--   A clear and descriptive title.
--   A detailed description of the proposed change.
--   Any relevant context or reasoning for the enhancement.
+## Pull Request Process
 
-### Pull Requests
+A pull request should explain the problem and proposed change; link related Issues or milestone documentation; list important files changed; include UI screenshots where useful and safe; include tests and their results; describe environment-variable or migration changes; identify security, privacy, payment, and compatibility impacts; and confirm that no secrets or personal data are included. Keep PRs limited to one coherent change and address review feedback before merging.
 
-If you would like to contribute code, follow these steps:
+## Testing and Quality
 
-1. **Fork the repository**: Create a fork of the repository on GitHub.
-2. **Clone your fork**: Clone your fork to your local machine.
-    ```bash
-    git clone https://github.com/<your-username>/food-delivery-multivendor.git
-    cd food-delivery-multivendor
-    ```
-3. **Create a new branch**: Create a new branch for your feature or bugfix.
-    ```bash
-    git checkout -b feature-or-bugfix-description
-    ```
-4. **Make your changes**: Make your changes to the code.
-5. **Test your changes**: Ensure your changes work as expected and do not introduce any issues.
-6. **Commit your changes**: Commit your changes with a descriptive commit message.
-    ```bash
-    git add .
-    git commit -m "Description of the feature or bugfix"
-    ```
-7. **Push your changes**: Push your changes to your fork.
-    ```bash
-    git push origin feature-or-bugfix-description
-    ```
-8. **Submit a pull request**: Create a pull request from your fork to the main repository. Include a detailed description of your changes.
+Run the checks documented by the affected component. For backend changes, include relevant automated tests and verify formatting/linting commands from the backend project configuration. For frontend changes, run scripts defined in that app's `package.json`. Do not claim a test passed unless it was actually run. Test database migrations against a disposable development database before merging.
 
-### Coding Guidelines
+## API, Database, and Payment Changes
 
-To ensure consistency in the codebase, please follow these guidelines:
+- Document API changes and update shared contracts where applicable.
+- Make payment and webhook operations idempotent.
+- Verify payment signatures server-side.
+- Never trust client-provided totals or payment success callbacks as proof of payment.
+- Add authorization checks for staff and administrator actions.
+- Avoid destructive migrations; explain rollback and data implications.
 
--   **Code Style**: Follow the existing code style in the project.
--   **Comments**: Write clear and concise comments for complex code sections.
--   **Tests**: Write tests for new features and bug fixes.
+## License
 
-### Code of Conduct
-
-By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Getting Started
-
-### Prerequisites
-
-Ensure you have the following installed:
-
--   Node.js (version 14.0 to 16.0)
--   npm or yarn
-
-### Setting Up
-
-1. **Clone the repository**:
-
-    ```bash
-    git clone https://github.com/enatega/food-delivery-multivendor.git
-    cd food-delivery-multivendor
-    ```
-
-2. **Install dependencies**:
-
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
-
-3. **Run the development server**:
-    ```bash
-    npm start
-    # or
-    yarn start
-    ```
+By submitting a contribution, you agree that your contribution is provided under the MIT License for QwikEats-owned project code, subject to applicable third-party component licenses. Do not submit code or assets you do not have the right to contribute.
