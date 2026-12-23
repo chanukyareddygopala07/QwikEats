@@ -1,6 +1,16 @@
 """Versioned health endpoints.
 
 These routes are mounted under the ``/api/v1`` prefix (see ``app.main``).
+
+``GET /api/v1/health/ready`` performs a **real** database probe
+(``SELECT 1`` via :func:`app.db.session.ping_database`) on every request:
+
+* HTTP 200 only when the query actually succeeded.
+* HTTP 503 ``database="not_configured"`` when ``DATABASE_URL`` is missing.
+* HTTP 503 ``database="unreachable"`` when the connection failed.
+* HTTP 503 ``database="timeout"`` when the probe exceeded ``DB_PING_TIMEOUT``.
+
+Startup never reports readiness by itself.
 """
 
 from typing import Any
@@ -10,7 +20,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app.core.config import get_settings
-from app.db.session import check_database_connection, get_engine
+from app.db.session import get_engine, ping_database
 
 router = APIRouter(prefix="/api/v1", tags=["health"])
 
@@ -49,11 +59,7 @@ def get_health() -> HealthResponse:
 
 @router.get("/health/ready")
 async def get_ready() -> JSONResponse:
-    """Check database connectivity when ``DATABASE_URL`` is configured.
-
-    When the database is not configured, or the connectivity check fails,
-    the endpoint reports an honest "unavailable" response with HTTP 503.
-    """
+    """Check database connectivity with a real query when configured."""
     if get_engine() is None:
         return JSONResponse(
             status_code=503,
@@ -63,13 +69,15 @@ async def get_ready() -> JSONResponse:
                 detail="DATABASE_URL is not configured",
             ),
         )
-    if not await check_database_connection():
+
+    ping = await ping_database()
+    if not ping.ok:
         return JSONResponse(
             status_code=503,
             content=readiness_payload(
                 status="unavailable",
-                database="unreachable",
-                detail="database connectivity check failed",
+                database=ping.state,
+                detail=ping.detail,
             ),
         )
     return JSONResponse(

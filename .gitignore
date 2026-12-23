@@ -81,3 +81,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 backend/.env
+
+# Supabase CLI (local development; never commit linked-project secrets)
+supabase/.temp/
+supabase/.branches/
+supabase/.env
