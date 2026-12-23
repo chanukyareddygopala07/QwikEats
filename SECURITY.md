@@ -2,31 +2,21 @@
 
 ## Supported Versions
 
-The following versions of the Enatega Multi Vendor Food Delivery System are currently supported with security updates:
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-
+QwikEats is under active development. Security fixes are currently evaluated against the latest development branch. No stable production release or formal support window has been announced.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please follow the steps below to report it:
+Please do **not** report exploitable vulnerabilities in public GitHub Issues. Use GitHub's private vulnerability reporting / Security Advisories feature for this repository when enabled. If private reporting is unavailable, contact the repository owner privately through the GitHub profile and request a secure reporting channel. Do not include exploit details in a public discussion.
 
-1. **Contact Us**: Report the vulnerability by emailing our security team at [sales@enatega.com](mailto:sales@enatega.com). Please provide as much information as possible, including:
-    - A detailed description of the vulnerability.
-    - Steps to reproduce the vulnerability.
-    - Any potential impact of the vulnerability.
-    - Suggested fixes, if any
+Please include, where possible: a concise description and potential impact; affected component, version, branch, or commit; reproduction steps or a minimal proof of concept; suggested mitigation; and whether the issue is known to be actively exploited.
 
-2. **Acknowledgment**: You will receive an acknowledgment of your report within 48 hours. Our security team will work to verify the vulnerability and determine its impact.
+## Response
 
-3. **Updates**: You will receive regular updates on the status of your report. We aim to provide updates at least once a week.
+Maintainers will acknowledge reports as reasonably practicable, assess severity and reproducibility, and coordinate a fix and disclosure with the reporter. Response and remediation times are not guaranteed while the project is in its development phase.
 
-4. **Resolution**: If the vulnerability is accepted, we will work on a fix and release a security update. You will be credited for the discovery unless you wish to remain anonymous. If the vulnerability is declined, we will provide a detailed explanation.
+## Secrets and Payment Security
 
-5. **Disclosure**: To protect our users, we request that you do not disclose the vulnerability publicly until we have released a fix and informed our users.
-
-Thank you for helping us keep the Enatega Multi Vendor Food Delivery System secure.
-
-For any other security-related questions or concerns, please contact us at [sales@enatega.com](mailto:sales@enatega.com).
+- Never commit API keys, access tokens, passwords, database URLs with credentials, Razorpay secrets, webhook secrets, or signing keys.
+- Use local environment files and deployment secret stores.
+- Do not include real student personal data or payment information in bug reports, test fixtures, screenshots, or logs.
+- Report authentication, authorization, payment verification, refund, and order-integrity vulnerabilities privately.
