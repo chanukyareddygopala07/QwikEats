@@ -84,7 +84,7 @@
     "expo-image-picker": "~16.1.4",
     "expo-keep-awake": "~14.1.4",
     "expo-linear-gradient": "~14.1.5",
-    "expo-linking": "~7.1.7",
+    "expo-linking": "~59.0.1",
     "expo-localization": "~16.1.5",
     "expo-location": "~18.1.5",
     "expo-navigation-bar": "~4.2.8",
