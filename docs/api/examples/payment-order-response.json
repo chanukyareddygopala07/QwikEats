@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "data": {
+    "razorpay_order_id": "order_RKj2XyZaBcDeFgHiJkLmN",
+    "amount_paise": 10000,
+    "currency": "INR",
+    "key_id": "rzp_test_XXXXXXXXXXXXXX",
+    "status": "created"
+  }
+}

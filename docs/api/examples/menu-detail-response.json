@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "data": {
+    "food": {
+      "id": "8f2c9a1e-4b7d-4c2a-9e3f-1d5b6a7c8e90",
+      "name": "Masala Dosa",
+      "description": "Crispy dosa with potato masala",
+      "price_paise": 4500,
+      "category_id": "1a9d0b2c-3e4f-4a5b-8c6d-7e8f9a0b1c2d",
+      "is_available": true,
+      "is_sold_out": false,
+      "is_active": true,
+      "image_url": "https://<project-ref>.supabase.co/storage/v1/object/public/menu/dosa.png",
+      "prep_time_minutes": 15
+    },
+    "customization_groups": [
+      {
+        "id": "77b1c0de-0000-4000-8000-000000000001",
+        "name": "Extras",
+        "type": "many_of_many",
+        "is_required": false,
+        "options": [
+          {
+            "id": "aa010000-0000-4000-8000-000000000001",
+            "title": "Extra Chutney",
+            "price_adding_paise": 500,
+            "is_default": false
+          }
+        ]
+      }
+    ]
+  }
+}

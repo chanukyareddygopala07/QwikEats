@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "item_id": "8f2c9a1e-4b7d-4c2a-9e3f-1d5b6a7c8e90",
+      "quantity": 2,
+      "customization_option_ids": ["aa010000-0000-4000-8000-000000000001"],
+      "special_instructions": "less spicy"
+    }
+  ],
+  "special_instructions": "Pack separately"
+}
