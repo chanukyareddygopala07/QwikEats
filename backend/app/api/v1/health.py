@@ -33,6 +33,18 @@ class HealthResponse(BaseModel):
     version: str
 
 
+class ReadinessResponse(BaseModel):
+    """Response body for ``GET /api/v1/health/ready`` (200 and 503).
+
+    ``database`` is one of ``connected`` (200) or ``not_configured`` /
+    ``unreachable`` / ``timeout`` (503); ``detail`` is present on failures.
+    """
+
+    status: str
+    database: str
+    detail: str | None = None
+
+
 def health_payload() -> HealthResponse:
     """Build the standard health payload (service and version only)."""
     settings = get_settings()
@@ -57,7 +69,23 @@ def get_health() -> HealthResponse:
     return health_payload()
 
 
-@router.get("/health/ready")
+@router.get(
+    "/health/ready",
+    responses={
+        200: {
+            "model": ReadinessResponse,
+            "description": 'Ready — ``SELECT 1`` succeeded (database="connected").',
+        },
+        503: {
+            "model": ReadinessResponse,
+            "description": (
+                'Not ready — database="not_configured" (DATABASE_URL missing), '
+                'database="unreachable" (connection failed) or '
+                'database="timeout" (probe exceeded DB_PING_TIMEOUT).'
+            ),
+        },
+    },
+)
 async def get_ready() -> JSONResponse:
     """Check database connectivity with a real query when configured."""
     if get_engine() is None:

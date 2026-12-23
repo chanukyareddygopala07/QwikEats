@@ -38,10 +38,22 @@
         "operationId": "get_ready_api_v1_health_ready_get",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Ready — ``SELECT 1`` succeeded (database=\"connected\").",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not ready — database=\"not_configured\" (DATABASE_URL missing), database=\"unreachable\" (connection failed) or database=\"timeout\" (probe exceeded DB_PING_TIMEOUT).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
               }
             }
           }
@@ -96,6 +108,36 @@
         ],
         "title": "HealthResponse",
         "description": "Response body for the health endpoints."
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "ReadinessResponse",
+        "description": "Response body for ``GET /api/v1/health/ready`` (200 and 503).\n\n``database`` is one of ``connected`` (200) or ``not_configured`` /\n``unreachable`` / ``timeout`` (503); ``detail`` is present on failures."
       }
     },
     "securitySchemes": {

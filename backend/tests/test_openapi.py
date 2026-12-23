@@ -48,6 +48,21 @@ def test_openapi_has_no_global_security_requirement() -> None:
     assert "security" not in schema
 
 
+def test_health_ready_documents_200_and_503_responses() -> None:
+    """GET /api/v1/health/ready must document both outcomes with schemas (M0.5 §3.2)."""
+    schema = client.get("/openapi.json").json()
+    operation = schema["paths"]["/api/v1/health/ready"]["get"]
+    for status in ("200", "503"):
+        assert status in operation["responses"], f"missing documented {status}"
+        ref = operation["responses"][status]["content"]["application/json"]["schema"]["$ref"]
+        assert ref.startswith("#/components/schemas/")
+        component = schema["components"]["schemas"][ref.rsplit("/", 1)[-1]]
+        assert set(component["properties"]) >= {"status", "database"}
+    assert "not_configured" in operation["responses"]["503"]["description"]
+    assert "unreachable" in operation["responses"]["503"]["description"]
+    assert "timeout" in operation["responses"]["503"]["description"]
+
+
 def test_openapi_info_matches_settings() -> None:
     schema = client.get("/openapi.json").json()
     assert schema["info"]["title"] == "QwikEats API"

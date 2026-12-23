@@ -1,8 +1,8 @@
 # QwikEats API contract (v0)
 
 **Owner:** Member 1 (Backend Lead & Integration Engineer) · **Published:** 2026-12-23 with
-M0.5 Phase 1a on branch `qwikeats/m0.5-phase1a-api-foundation` · **Authoritative decisions:**
-`docs/M0.5_BACKEND_IMPLEMENTATION_PLAN.md` §15 (D-1–D-4 frozen)
+M0.5 Phase 1a on branch `qwikeats/m0.5-phase1a-api-foundation` (PR #31) · **Authoritative decisions:**
+`docs/M0.5_BACKEND_IMPLEMENTATION_PLAN.md` §15 (**D-1–D-12 all approved 2026-12-23**)
 
 This directory is the frontend-facing contract for Members 3–5 (student app, staff app,
 admin dashboard) and QA. It is published **before** most endpoints exist so client work can
@@ -32,7 +32,18 @@ Commit the regenerated file in the same PR as the route/schema change it reflect
 | D-3 | Direct Supabase Auth | Clients call Supabase Auth directly (OTP send/verify, login, refresh, sign-out). The backend exposes only `GET /api/v1/auth/me` and verifies JWTs; roles come exclusively from the verified `app_metadata.role` claim |
 | D-4 | Stateless cart | `POST /api/v1/cart/validate` — the server validates availability/customizations and computes all prices. No cart tables; the client keeps cart state locally |
 
-Decisions D-5–D-12 are **not approved** (see plan §15); do not build against them.
+### Approved decisions D-5–D-12 (2026-12-23)
+
+| # | Decision | Effect on the contract |
+|---|---|---|
+| D-5 | Dedicated `order_status_history` (S2 approved) | Status-history data available to `GET /api/v1/orders/{order_id}` detail |
+| D-6 | `postgres_changes` + RLS for MVP Realtime | **No service-role credentials in clients**; student channels limited to their own orders, staff channels to their canteen; no DELETE subscriptions on orders; minimal payloads — authoritative data always via the API |
+| D-7 | Razorpay online only | No cash/payment-on-collection flows in the contract |
+| D-8 | In-memory rate limiter behind an interface | 429 `RATE_LIMITED` responses expected; Redis-swappable later (multi-worker/multi-instance limitation documented) |
+| D-9 | Configurable pickup prefix (`CE` provisional) | `pickup_number` shape `{PREFIX}{NNNN}` (e.g. `CE1025`); atomic, unique, collision-safe |
+| D-10 | Tax 0, discounts disabled | `tax_paise` stays in the contract (always 0 for now); all amounts server-calculated; no discount fields |
+| D-11 | Keep `GET /menu/canteens` | Public canteen info only |
+| D-12 | **Single `GET /api/v1/orders`** | Visibility from the verified JWT role + server-side membership: students see only their own orders, staff only their canteen's orders. **No client-supplied `scope` parameter is an authorization mechanism** |
 
 ## Conventions
 
