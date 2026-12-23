@@ -5,6 +5,9 @@ on:
     branches: ["qwikeats/**", "main"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   backend:
     name: Backend (Python 3.13)
