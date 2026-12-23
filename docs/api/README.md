@@ -2,7 +2,7 @@
 
 **Owner:** Member 1 (Backend Lead & Integration Engineer) · **Published:** 2026-12-23 with
 M0.5 Phase 1a on branch `qwikeats/m0.5-phase1a-api-foundation` (PR #31) · **Authoritative decisions:**
-`docs/M0.5_BACKEND_IMPLEMENTATION_PLAN.md` §15 (**D-1–D-12 all approved 2026-12-23**)
+`docs/M0.5_BACKEND_IMPLEMENTATION_PLAN.md` §15 (**D-1–D-14 all approved 2026-12-23**)
 
 This directory is the frontend-facing contract for Members 3–5 (student app, staff app,
 admin dashboard) and QA. It is published **before** most endpoints exist so client work can
@@ -44,6 +44,8 @@ Commit the regenerated file in the same PR as the route/schema change it reflect
 | D-10 | Tax 0, discounts disabled | `tax_paise` stays in the contract (always 0 for now); all amounts server-calculated; no discount fields |
 | D-11 | Keep `GET /menu/canteens` | Public canteen info only |
 | D-12 | **Single `GET /api/v1/orders`** | Visibility from the verified JWT role + server-side membership: students see only their own orders, staff only their canteen's orders. **No client-supplied `scope` parameter is an authorization mechanism** |
+| D-13 | **`PARTIALLY_REFUNDED` in PaymentAttemptStatus** | Canonical attempt values: `PENDING, PAID, FAILED, REFUND_PENDING, PARTIALLY_REFUNDED, REFUNDED` — attempt state mirrors order-level payment status: partial success → `PARTIALLY_REFUNDED` on **both** `orders.payment_status` and `payment_attempts.status`; full success → `REFUNDED` on both; failed initial refund restores `PAID`; failed later refund after an earlier partial retains the refunded amount and restores `PARTIALLY_REFUNDED` (never a partial marked fully `REFUNDED`). OrderStatus stays independent |
+| D-14 | **Repeated partial refunds** | Multiple refund records per order (S6: `payment_attempt_id` FK, `order_id` index, `razorpay_refund_id` UNIQUE, cumulative PROCESSED refunds ≤ captured amount, transaction-safe, append-only audit rows); transitions `PARTIALLY_REFUNDED → REFUND_PENDING` and `PARTIALLY_REFUNDED → REFUNDED`; **no refund event changes OrderStatus** |
 
 ## Conventions
 
