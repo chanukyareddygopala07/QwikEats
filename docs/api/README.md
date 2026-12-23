@@ -28,7 +28,7 @@ Commit the regenerated file in the same PR as the route/schema change it reflect
 | # | Decision | Effect on the contract |
 |---|---|---|
 | D-1 | Brief menu paths | `GET /api/v1/categories`, `GET /api/v1/menu`, `GET /api/v1/menu/{item_id}`, `GET /api/v1/menu/{item_id}/customizations`, `GET /api/v1/menu/canteens`; writes under `POST /api/v1/menu`, `POST/PATCH/DELETE /api/v1/menu/categories[/{id}]`, `PATCH/DELETE /api/v1/menu/{item_id}` |
-| D-2 | Initial order status `PLACED` | Order status enum starts `PLACED → ACCEPTED → PREPARING → READY → COLLECTED` (+ `CANCELLED`, `REFUND_PENDING`, `REFUNDED`). **Order status and payment status are separate enums** — `payment_status` is `UNPAID \| PAID \| FAILED \| REFUNDED` |
+| D-2 | Initial order status `PLACED` | OrderStatus = `PLACED, ACCEPTED, PREPARING, READY, COLLECTED, CANCELLED`. **Order status and payment status are separate enums** — PaymentStatus = `UNPAID \| PAID \| FAILED \| REFUND_PENDING \| PARTIALLY_REFUNDED \| REFUNDED`. Refund workflow: a cancelled/rejected order stays `CANCELLED`; a refund request sets `payment_status=REFUND_PENDING`; a successful partial refund → `PARTIALLY_REFUNDED`; a successful full refund → `REFUNDED`; **refund processing never changes OrderStatus** |
 | D-3 | Direct Supabase Auth | Clients call Supabase Auth directly (OTP send/verify, login, refresh, sign-out). The backend exposes only `GET /api/v1/auth/me` and verifies JWTs; roles come exclusively from the verified `app_metadata.role` claim |
 | D-4 | Stateless cart | `POST /api/v1/cart/validate` — the server validates availability/customizations and computes all prices. No cart tables; the client keeps cart state locally |
 

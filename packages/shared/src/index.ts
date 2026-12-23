@@ -35,6 +35,11 @@ export type ApiResponse<T> = ApiSuccess<T> | ApiError;
 // Domain status types (mirror the Python enums in the backend).
 // Initial order status is "PLACED" (M0.5 decision D-2, approved 2026-12-23);
 // order status and payment status are separate enums.
+// Status-separation correction (2026-12-23): refund states live ONLY in
+// PaymentStatus — refund processing never changes OrderStatus (a cancelled
+// order stays CANCELLED; a refund request sets payment_status=REFUND_PENDING;
+// a successful partial refund -> PARTIALLY_REFUNDED; a successful full refund
+// -> REFUNDED).
 // ---------------------------------------------------------------------------
 
 export type OrderStatus =
@@ -43,11 +48,15 @@ export type OrderStatus =
   | "PREPARING"
   | "READY"
   | "COLLECTED"
-  | "CANCELLED"
-  | "REFUND_PENDING"
-  | "REFUNDED";
+  | "CANCELLED";
 
-export type PaymentStatus = "UNPAID" | "PAID" | "FAILED" | "REFUNDED";
+export type PaymentStatus =
+  | "UNPAID"
+  | "PAID"
+  | "FAILED"
+  | "REFUND_PENDING"
+  | "PARTIALLY_REFUNDED"
+  | "REFUNDED";
 
 export type UserRole = "student" | "staff" | "admin";
 
@@ -58,16 +67,23 @@ export const ORDER_STATUSES: readonly OrderStatus[] = [
   "READY",
   "COLLECTED",
   "CANCELLED",
-  "REFUND_PENDING",
-  "REFUNDED",
 ];
 
 export const PAYMENT_STATUSES: readonly PaymentStatus[] = [
   "UNPAID",
   "PAID",
   "FAILED",
+  "REFUND_PENDING",
+  "PARTIALLY_REFUNDED",
   "REFUNDED",
 ];
+
+// Compile-time guard: OrderStatus and PaymentStatus must stay disjoint.
+// If any value appears in both unions, `npm run typecheck` (CI) fails.
+type Assert<T extends true> = T;
+export type OrderPaymentStatusDisjoint = Assert<
+  [Extract<OrderStatus, PaymentStatus>] extends [never] ? true : false
+>;
 
 export const USER_ROLES: readonly UserRole[] = ["student", "staff", "admin"];
 
