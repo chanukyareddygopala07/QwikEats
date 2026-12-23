@@ -81,7 +81,7 @@
     "react-native-switch": "^1.5.1",
     "react-native-thermal-printer": "^2.3.6",
     "react-native-vector-icons": "^10.2.0",
-    "react-native-web": "^0.21.0",
+    "react-native-web": "^0.22.0",
     "react-native-worklets": "0.5.1",
     "stream": "^0.0.3",
     "subscriptions-transport-ws": "^0.11.0",
