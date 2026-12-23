@@ -36,8 +36,8 @@ jobs:
       - name: Ruff format check
         run: uv run ruff format --check .
 
-      - name: Pytest
-        run: uv run pytest
+      - name: Pytest (unit tests; live Supabase integration tests are excluded)
+        run: uv run pytest -m "not integration"
 
       - name: Python compilation check
         run: uv run python -m compileall -q app tests

@@ -2,6 +2,7 @@
 
 from fastapi.testclient import TestClient
 
+from app.db.session import DatabasePing
 from app.main import app
 
 client = TestClient(app)
@@ -41,11 +42,13 @@ def test_versioned_health_ready_reports_not_configured(monkeypatch) -> None:
 def test_versioned_health_ready_reports_unreachable(monkeypatch) -> None:
     import app.api.v1.health as health_module
 
-    async def fake_check() -> bool:
-        return False
+    async def fake_ping() -> DatabasePing:
+        return DatabasePing(
+            ok=False, state="unreachable", detail="database connectivity check failed"
+        )
 
     monkeypatch.setattr(health_module, "get_engine", lambda: object())
-    monkeypatch.setattr(health_module, "check_database_connection", fake_check)
+    monkeypatch.setattr(health_module, "ping_database", fake_ping)
 
     response = client.get("/api/v1/health/ready")
     assert response.status_code == 503
@@ -54,20 +57,52 @@ def test_versioned_health_ready_reports_unreachable(monkeypatch) -> None:
     assert body["database"] == "unreachable"
 
 
+def test_versioned_health_ready_reports_timeout(monkeypatch) -> None:
+    import app.api.v1.health as health_module
+
+    async def fake_ping() -> DatabasePing:
+        return DatabasePing(ok=False, state="timeout", detail="database check timed out after 5.0s")
+
+    monkeypatch.setattr(health_module, "get_engine", lambda: object())
+    monkeypatch.setattr(health_module, "ping_database", fake_ping)
+
+    response = client.get("/api/v1/health/ready")
+    assert response.status_code == 503
+    body = response.json()
+    assert body["status"] == "unavailable"
+    assert body["database"] == "timeout"
+
+
 def test_versioned_health_ready_reports_ready(monkeypatch) -> None:
     import app.api.v1.health as health_module
 
-    async def fake_check() -> bool:
-        return True
+    async def fake_ping() -> DatabasePing:
+        return DatabasePing(ok=True, state="connected")
 
     monkeypatch.setattr(health_module, "get_engine", lambda: object())
-    monkeypatch.setattr(health_module, "check_database_connection", fake_check)
+    monkeypatch.setattr(health_module, "ping_database", fake_ping)
 
     response = client.get("/api/v1/health/ready")
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ready"
     assert body["database"] == "connected"
+
+
+def test_readiness_never_reports_ready_without_a_real_probe(monkeypatch) -> None:
+    """A configured engine alone must not produce HTTP 200."""
+    import app.api.v1.health as health_module
+
+    async def failing_ping() -> DatabasePing:
+        return DatabasePing(
+            ok=False, state="unreachable", detail="database connectivity check failed"
+        )
+
+    monkeypatch.setattr(health_module, "get_engine", lambda: object())
+    monkeypatch.setattr(health_module, "ping_database", failing_ping)
+
+    response = client.get("/api/v1/health/ready")
+    assert response.status_code != 200
 
 
 def test_openapi_documentation_available() -> None:
@@ -103,8 +138,8 @@ def test_http_exception_uses_error_envelope() -> None:
     def boom() -> None:
         raise HTTPException(status_code=404, detail="not found")
 
-    client = TC(test_app)
-    response = client.get("/_test/boom")
+    tc = TC(test_app)
+    response = tc.get("/_test/boom")
     assert response.status_code == 404
     assert response.json() == {
         "success": False,
@@ -127,8 +162,8 @@ def test_request_validation_error_uses_error_envelope() -> None:
     def create_item(item: Item) -> Item:
         return item
 
-    client = TC(test_app)
-    response = client.post("/_test/item", json={"wrong": 1})
+    tc = TC(test_app)
+    response = tc.post("/_test/item", json={"wrong": 1})
     assert response.status_code == 422
     body = response.json()
     assert body["success"] is False

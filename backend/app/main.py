@@ -17,6 +17,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api.v1.health import HealthResponse, health_payload
 from app.api.v1.health import router as v1_health_router
+from app.core import supabase_jwt
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.db import session as db_session
@@ -55,11 +56,23 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
-    """Initialize the database engine from settings and dispose it on shutdown."""
+    """Initialize the database engine from settings and dispose it on shutdown.
+
+    Startup is deliberately passive: no database connection is attempted and
+    no success is reported here. Readiness is only ever established by the
+    real probe behind ``GET /api/v1/health/ready``.
+    """
     settings = get_settings()
     db_session.init_engine(settings.database_url)
+    logger.info(
+        "startup complete",
+        database_configured=bool(settings.database_url),
+        auth_configured=settings.auth_configured,
+        app_env=settings.app_env,
+    )
     yield
     await db_session.dispose_engine()
+    await supabase_jwt.aclose_verifier()
 
 
 def create_app() -> FastAPI:
@@ -71,7 +84,7 @@ def create_app() -> FastAPI:
         title=f"{settings.app_name} API",
         version=settings.app_version,
         lifespan=lifespan,
-        description="QwikEats backend (M0.3 foundation).",
+        description="QwikEats backend (M0.4 Supabase infrastructure).",
     )
 
     # CORS: only the origins configured via CORS_ORIGINS are allowed.
