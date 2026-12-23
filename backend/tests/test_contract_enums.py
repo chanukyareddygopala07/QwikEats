@@ -40,7 +40,8 @@ CANONICAL_PAYMENT = [
     "PARTIALLY_REFUNDED",
     "REFUNDED",
 ]
-# D-13: PaymentAttemptStatus mirrors PaymentStatus (incl. PARTIALLY_REFUNDED).
+# D-13: PaymentAttemptStatus = PENDING, PAID, FAILED, REFUND_PENDING,
+# PARTIALLY_REFUNDED, REFUNDED (per-attempt lifecycle).
 CANONICAL_ATTEMPT = [
     "PENDING",
     "PAID",
@@ -184,7 +185,7 @@ def _m02_payment_transitions() -> str:
 
 def test_payment_attempt_status_includes_partially_refunded() -> None:
     """D-13: PaymentAttemptStatus = PENDING, PAID, FAILED, REFUND_PENDING,
-    PARTIALLY_REFUNDED, REFUNDED (mirrors order-level payment status)."""
+    PARTIALLY_REFUNDED, REFUNDED (per-attempt lifecycle)."""
     text = M02_API_DESIGN.read_text(encoding="utf-8")
     block = _fenced_block_after("PaymentAttemptStatus (D-13: `PARTIALLY_REFUNDED` added)", text)
     assert [v.strip() for v in block.strip().split(",")] == CANONICAL_ATTEMPT
@@ -268,11 +269,11 @@ def test_refunds_schema_supports_multiple_refunds() -> None:
     assert "NOT unique" in section
     assert "many rows per order allowed" in section
     assert "`payment_attempt_id`" in section
-    assert "FK → payment_attempts" in section
+    assert "FK → `payment_attempts`" in section
     assert "`razorpay_refund_id` | TEXT | UNIQUE" in section
     assert "indexed" in section
     flat = _flat(section)
-    assert "never exceed the original captured amount" in flat
+    assert "never exceed" in flat and "captured amount" in flat
     assert "transaction-safe under concurrent requests" in flat
     assert "append-only" in flat
     assert "independent" in flat
@@ -288,9 +289,9 @@ def test_member2_s6_refunds_request_documented() -> None:
     assert "`razorpay_refund_id`" in s6
     assert "**UNIQUE**" in s6
     assert "indexed" in s6
-    assert "never exceed the original captured amount" in flat
+    assert "never exceed" in flat and "captured amount" in flat
     assert "transaction-safe" in flat.lower()
-    assert "append-only" in flat
+    assert "Append-only audit records" in flat
     assert "Idempotency-Key" in s6
     assert "never change `orders.status`" in flat
     assert "never mark a partially refunded payment fully `REFUNDED`" in flat
@@ -321,11 +322,11 @@ def test_plan_refund_flow_uses_attempt_status_without_order_unique() -> None:
     flat = _flat(section)
     assert "`refunds.order_id UNIQUE` is removed" in flat
     assert "`payment_attempts.status`" in section
-    assert "mirrored" in flat
-    assert "restores `PAID`" in flat
-    assert "restores `PARTIALLY_REFUNDED`" in flat
+    assert "captured attempt following the same refund lifecycle" in flat
+    assert "restore the payment attempt to `PAID`" in flat
+    assert "`PARTIALLY_REFUNDED` (after earlier partial refunds)" in flat
     assert "never marked fully `REFUNDED`" in flat
-    assert "never exceed the original captured amount" in flat
+    assert "never exceed" in flat and "captured amount" in flat
     assert "transaction-safe" in flat
 
 
@@ -353,3 +354,124 @@ def test_decision_log_covers_d13_d14() -> None:
     for doc in (plan, readme):
         assert "D-5–D-11 remain open" not in doc
         assert "D-5–D-12 are NOT approved" not in doc
+
+
+# ---------------------------------------------------------------------------
+# Refined A–D (2026-12-24): per-attempt semantics, one captured attempt,
+# reservation cap (PENDING+PROCESSED), provider outcome handling,
+# refund→attempt order consistency and append-only lifecycle.
+# ---------------------------------------------------------------------------
+
+
+def _m02_refunds_section() -> str:
+    return _section(
+        M02_API_DESIGN.read_text(encoding="utf-8"),
+        "#### 2.2.10 `refunds`",
+        "#### 2.2.11",
+    )
+
+
+def _plan_refunds_section() -> str:
+    return _section(
+        M05_PLAN.read_text(encoding="utf-8"),
+        "### 8.3 Refunds",
+        "### 8.4",
+    )
+
+
+def _s6_section() -> str:
+    return _section(
+        M05_SCHEMA_REQUESTS.read_text(encoding="utf-8"),
+        "### S6 — `refunds` corrections",
+        "## Coordination notes",
+    )
+
+
+def test_attempt_status_is_per_attempt_not_unconditional_mirror() -> None:
+    """D-13 refined: PaymentAttemptStatus is per-attempt; it must not be
+    described as unconditionally mirroring the order-level state."""
+    m02_flat = _flat(M02_API_DESIGN.read_text(encoding="utf-8"))
+    assert "does **not unconditionally mirror**" in m02_flat
+    assert "attempt 1 remains `FAILED`" in m02_flat
+    assert "effective payment state of the order" in m02_flat
+    # The old (wrong) claim must be gone.
+    assert "mirrors the order-level payment status" not in m02_flat
+    assert "mirrors order-level payment status" not in API_README.read_text(encoding="utf-8")
+
+
+def test_one_captured_payment_attempt_per_order_policy() -> None:
+    """At most one captured (PAID+) attempt per order; duplicate captures
+    are detected/alerted."""
+    m02_section = _section(
+        M02_API_DESIGN.read_text(encoding="utf-8"),
+        "#### 2.2.9 `payment_attempts`",
+        "#### 2.2.10",
+    )
+    assert "partial unique index" in _flat(m02_section)
+    assert "UNIQUE (order_id) WHERE status IN" in _flat(m02_section)
+    assert "duplicate captures" in _flat(m02_section)
+    plan = M05_PLAN.read_text(encoding="utf-8")
+    assert "first capture only" in plan
+    assert "alerted as a duplicate" in plan
+    assert "one-captured-attempt-per-order" in plan
+    # Reconciliation must mention duplicate captures / unknown outcomes.
+    section84 = _section(plan, "### 8.4 Reconciliation", "### 8.5 Environment and mode")
+    assert "duplicate captures" in section84
+
+
+def test_refund_reservation_cap_pending_plus_processed() -> None:
+    """SUM(PENDING + PROCESSED) per payment attempt must never exceed that
+    attempt's captured amount."""
+    blobs = [
+        _flat(_m02_refunds_section()),
+        _flat(_plan_refunds_section()),
+        _flat(_s6_section()),
+    ]
+    for blob in blobs:
+        assert "never exceed that attempt's captured amount" in blob
+        assert ("SUM(PENDING + PROCESSED)" in blob) or (
+            "SUM(amount_paise WHERE status IN ('PENDING','PROCESSED'))" in blob
+        )
+
+
+def test_rejected_refund_releases_reservation() -> None:
+    s6_flat = _flat(_s6_section())
+    assert "REJECTED" in s6_flat
+    assert "release" in s6_flat
+    assert "excluded" in s6_flat
+    m02_flat = _flat(_m02_refunds_section())
+    assert "REJECTED" in m02_flat
+    assert "release" in m02_flat
+    assert "excluded" in m02_flat
+
+
+def test_unknown_outcome_stays_pending_until_reconciliation() -> None:
+    blobs = [
+        _flat(_m02_refunds_section()),
+        _flat(_plan_refunds_section()),
+        _flat(_s6_section()),
+    ]
+    for blob in blobs:
+        assert "unknown outcome" in blob
+        assert "until reconciliation" in blob
+        assert "never blindly retry" in blob or "do not blindly retry" in blob
+        assert "REFUND_PENDING" in blob
+
+
+def test_refund_belongs_to_referenced_attempt_order() -> None:
+    blobs = [_flat(_m02_refunds_section()), _flat(_s6_section())]
+    for blob in blobs:
+        assert "(order_id, payment_attempt_id)" in blob
+        assert "must equal the order of `payment_attempt_id`" in blob
+
+
+def test_refund_status_lifecycle_and_append_only_identity() -> None:
+    blobs = [_flat(_m02_refunds_section()), _flat(_s6_section())]
+    for blob in blobs:
+        assert "PENDING → PROCESSED" in blob
+        assert "PENDING → REJECTED" in blob
+        assert "immutable" in blob
+        assert "no refund row is deleted or reused" in blob
+        assert "never overwrites" in blob
+    # failure_reason is an optional S6 column.
+    assert "`failure_reason`" in _s6_section()
